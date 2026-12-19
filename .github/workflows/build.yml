@@ -1,1 +1,25 @@
+name: Build Fabric mod
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
 
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up Java 21 and Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.12'
+      - name: Build JAR
+        run: gradle --no-daemon clean build
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: daeheart-target-hud-fabric-1.21.4
+          path: build/libs/*.jar
+          if-no-files-found: error
+          
