@@ -22,7 +22,8 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.12'
-
+      - name: Clear Loom cache
+        run: rm -rf ~/.gradle/caches/fabric-loom
       - name: Build JAR
         run: gradle --no-daemon clean build
 
