@@ -8,6 +8,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -22,10 +23,12 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.12'
+
       - name: Clear Loom cache
         run: rm -rf ~/.gradle/caches/fabric-loom
+
       - name: Build JAR
-        run: gradle --no-daemon clean build
+        run: gradle --no-daemon --refresh-dependencies clean build --stacktrace
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
